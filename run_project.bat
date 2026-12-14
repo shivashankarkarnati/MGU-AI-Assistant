@@ -1,0 +1,6 @@
+@echo off
+echo Starting MGU Knowledge Assistant backend...
+start "MGU Backend" cmd /k "pushd ""%~dp0backend"" && run_backend.bat"
+echo Starting frontend...
+start "MGU Frontend" cmd /k "pushd ""%~dp0frontend"" && npm install && npm run dev"
+echo Open http://localhost:5173

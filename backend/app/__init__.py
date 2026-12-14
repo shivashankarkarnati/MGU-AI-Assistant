@@ -1,0 +1,1 @@
+"""MGU Knowledge Assistant backend."""

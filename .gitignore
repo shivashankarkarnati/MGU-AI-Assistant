@@ -1,0 +1,45 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+backend/uploads/
+data/uploads/
+uploads/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
+# Local university data
+data/
+# ChromaDB
+chroma/
+chroma_db/
+data/chroma/
+
+# Python environment
+backend/.venv/
+frontend/.env
+frontend/.env.*
+
+# Logs
+*.log
