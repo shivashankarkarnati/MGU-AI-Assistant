@@ -8,6 +8,7 @@ from .nlp_query import process_query
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3")
+OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY", "")
 SEMESTER_END_DATE_QUESTION_RE = re.compile(
     r"\b(?:last\s+(?:day|date)|end(?:s|ing)?(?:\s+date)?|finish(?:es|ing)?)\b.*\bsemester\b"
     r"|\bsemester\b.*\b(?:last\s+(?:day|date)|end(?:s|ing)?|finish(?:es|ing)?)\b",
@@ -45,13 +46,21 @@ async def _generate(prompt: str, temperature: float, num_predict: int = 512) -> 
     try:
         from langchain_ollama import ChatOllama
 
+        client_kwargs = {"timeout": 90}
+
+        if OLLAMA_API_KEY:
+            client_kwargs["headers"] = {
+                "Authorization": f"Bearer {OLLAMA_API_KEY}"
+            }
+
         model = ChatOllama(
             model=OLLAMA_MODEL,
             base_url=OLLAMA_URL,
             temperature=temperature,
             num_predict=num_predict,
-            client_kwargs={"timeout": 90},
+            client_kwargs=client_kwargs,
         )
+
         result = await model.ainvoke(prompt)
         answer = result.content
     except ImportError as exc:
